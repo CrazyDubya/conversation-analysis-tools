@@ -1,11 +1,12 @@
 # Makefile for RabbitMQ LLM Chat Platform
 
-.PHONY: help install test lint format clean docker-build docker-run docker-stop setup-dev
+.PHONY: help install install-dev test lint format clean docker-build docker-run docker-stop setup-dev
 
 # Default target
 help:
 	@echo "Available commands:"
-	@echo "  install     - Install dependencies"
+	@echo "  install     - Install runtime dependencies"
+	@echo "  install-dev - Install runtime dependencies and the development formatter"
 	@echo "  test        - Run test suite"
 	@echo "  lint        - Run code linting"
 	@echo "  format      - Format code with black"
@@ -21,7 +22,10 @@ help:
 install:
 	pip install -r requirements.txt
 
-setup-dev: install
+install-dev: install
+	pip install -r requirements-dev.txt
+
+setup-dev: install-dev
 	cp .env.example .env
 	@echo "Development environment setup complete!"
 	@echo "Please edit .env file with your configuration."
