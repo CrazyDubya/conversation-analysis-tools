@@ -3,16 +3,16 @@
 Orchestrates all analysis modules for end-to-end processing.
 """
 
-import sqlite3
-import logging
-from typing import List, Dict, Tuple, Optional
-from datetime import datetime
 import json
+import logging
+import sqlite3
+from datetime import datetime
+from typing import Dict, List, Optional, Tuple
 
-from .relevance_scorer import RelevanceScorer
-from .summarizer import ExtractiveSummarizer
 from .duplicate_detector import DuplicateDetector
 from .priority_classifier import PriorityClassifier, PriorityLevel
+from .relevance_scorer import RelevanceScorer
+from .summarizer import ExtractiveSummarizer
 
 
 class ContentAnalysisPipeline:
@@ -31,46 +31,36 @@ class ContentAnalysisPipeline:
 
         # Initialize modules
         self.relevance_scorer = RelevanceScorer(
-            keywords=self.config.get('keywords', []),
-            stopwords=None
+            keywords=self.config.get("keywords", []), stopwords=None
         )
 
         self.summarizer = ExtractiveSummarizer(
-            stopwords=None,
-            damping=self.config.get('summarizer', {}).get('damping', 0.85)
+            stopwords=None, damping=self.config.get("summarizer", {}).get("damping", 0.85)
         )
 
         self.duplicate_detector = DuplicateDetector(
-            stopwords=None,
-            similarity_threshold=self.config.get('duplicate_threshold', 0.8)
+            stopwords=None, similarity_threshold=self.config.get("duplicate_threshold", 0.8)
         )
 
-        self.priority_classifier = PriorityClassifier(
-            config=self.config.get('priority', {})
-        )
+        self.priority_classifier = PriorityClassifier(config=self.config.get("priority", {}))
 
         self.logger.info("Content Analysis Pipeline initialized")
 
     def _setup_logger(self) -> logging.Logger:
         """Setup logger for pipeline."""
-        logger = logging.getLogger('ContentAnalysisPipeline')
+        logger = logging.getLogger("ContentAnalysisPipeline")
         logger.setLevel(logging.INFO)
 
         if not logger.handlers:
             handler = logging.StreamHandler()
-            formatter = logging.Formatter(
-                '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-            )
+            formatter = logging.Formatter("%(asctime)s - %(name)s - %(levelname)s - %(message)s")
             handler.setFormatter(formatter)
             logger.addHandler(handler)
 
         return logger
 
     def fetch_messages(
-        self,
-        platform: str = None,
-        sender: str = 'assistant',
-        limit: int = None
+        self, platform: str = None, sender: str = "assistant", limit: int = None
     ) -> List[Tuple[int, str]]:
         """Fetch messages from database.
 
@@ -118,9 +108,7 @@ class ContentAnalysisPipeline:
             return []
 
     def analyze_relevance(
-        self,
-        documents: List[Tuple[int, str]],
-        weights: Dict[str, float] = None
+        self, documents: List[Tuple[int, str]], weights: Dict[str, float] = None
     ) -> Dict[int, Dict[str, float]]:
         """Analyze relevance scores for documents.
 
@@ -143,9 +131,7 @@ class ContentAnalysisPipeline:
         return results
 
     def generate_summaries(
-        self,
-        documents: List[Tuple[int, str]],
-        num_sentences: int = 3
+        self, documents: List[Tuple[int, str]], num_sentences: int = 3
     ) -> Dict[int, str]:
         """Generate summaries for documents.
 
@@ -167,9 +153,7 @@ class ContentAnalysisPipeline:
         return summaries
 
     def detect_duplicates(
-        self,
-        documents: List[Tuple[int, str]],
-        threshold: float = None
+        self, documents: List[Tuple[int, str]], threshold: float = None
     ) -> List[Tuple[int, int, float]]:
         """Detect duplicate documents.
 
@@ -188,9 +172,7 @@ class ContentAnalysisPipeline:
         return duplicates
 
     def get_unique_documents(
-        self,
-        documents: List[Tuple[int, str]],
-        threshold: float = None
+        self, documents: List[Tuple[int, str]], threshold: float = None
     ) -> List[int]:
         """Get unique document IDs (filtering duplicates).
 
@@ -206,9 +188,7 @@ class ContentAnalysisPipeline:
         return unique_ids
 
     def classify_priority(
-        self,
-        documents: List[Tuple[int, str]],
-        relevance_scores: Dict[int, Dict[str, float]] = None
+        self, documents: List[Tuple[int, str]], relevance_scores: Dict[int, Dict[str, float]] = None
     ) -> Dict[int, Dict]:
         """Classify document priorities.
 
@@ -226,7 +206,7 @@ class ContentAnalysisPipeline:
         for doc_id, text in documents:
             relevance = 0.5  # Default
             if relevance_scores and doc_id in relevance_scores:
-                relevance = relevance_scores[doc_id].get('combined', 0.5)
+                relevance = relevance_scores[doc_id].get("combined", 0.5)
             batch_data.append((doc_id, text, relevance))
 
         # Classify
@@ -236,20 +216,17 @@ class ContentAnalysisPipeline:
         priorities = {}
         for doc_id, priority_score in results:
             priorities[doc_id] = {
-                'level': priority_score.level.name,
-                'score': priority_score.score,
-                'reasons': priority_score.reasons,
-                'metadata': priority_score.metadata
+                "level": priority_score.level.name,
+                "score": priority_score.score,
+                "reasons": priority_score.reasons,
+                "metadata": priority_score.metadata,
             }
 
         self.logger.info("Priority classification complete")
         return priorities
 
     def process(
-        self,
-        platform: str = None,
-        limit: int = None,
-        skip_duplicates: bool = True
+        self, platform: str = None, limit: int = None, skip_duplicates: bool = True
     ) -> Dict:
         """Run complete analysis pipeline.
 
@@ -274,7 +251,7 @@ class ContentAnalysisPipeline:
 
         # 2. Analyze relevance
         relevance_scores = self.analyze_relevance(
-            documents, weights=self.config.get('relevance', {}).get('weights')
+            documents, weights=self.config.get("relevance", {}).get("weights")
         )
 
         # 3. Detect duplicates
@@ -289,9 +266,9 @@ class ContentAnalysisPipeline:
         # 5. Generate summaries
         summaries = self.generate_summaries(
             documents,
-            num_sentences=self.config.get('summarizer', {}).get(
-                'summary_sentences', self.config.get('summary_sentences', 3)
-            )
+            num_sentences=self.config.get("summarizer", {}).get(
+                "summary_sentences", self.config.get("summary_sentences", 3)
+            ),
         )
 
         # 6. Classify priorities
@@ -299,25 +276,25 @@ class ContentAnalysisPipeline:
 
         # 7. Compile results
         results = {
-            'metadata': {
-                'timestamp': start_time.isoformat(),
-                'platform': platform,
-                'total_documents': len(documents),
-                'duplicate_pairs': len(duplicate_pairs),
-                'processing_time': (datetime.now() - start_time).total_seconds()
+            "metadata": {
+                "timestamp": start_time.isoformat(),
+                "platform": platform,
+                "total_documents": len(documents),
+                "duplicate_pairs": len(duplicate_pairs),
+                "processing_time": (datetime.now() - start_time).total_seconds(),
             },
-            'documents': {},
-            'duplicates': duplicate_pairs,
-            'statistics': self._compute_statistics(relevance_scores, priorities)
+            "documents": {},
+            "duplicates": duplicate_pairs,
+            "statistics": self._compute_statistics(relevance_scores, priorities),
         }
 
         # Organize by document
         for doc_id, text in documents:
-            results['documents'][doc_id] = {
-                'text': text[:500] + '...' if len(text) > 500 else text,  # Truncate
-                'relevance': relevance_scores.get(doc_id, {}),
-                'summary': summaries.get(doc_id, ''),
-                'priority': priorities.get(doc_id, {})
+            results["documents"][doc_id] = {
+                "text": text[:500] + "..." if len(text) > 500 else text,  # Truncate
+                "relevance": relevance_scores.get(doc_id, {}),
+                "summary": summaries.get(doc_id, ""),
+                "priority": priorities.get(doc_id, {}),
             }
 
         end_time = datetime.now()
@@ -327,41 +304,31 @@ class ContentAnalysisPipeline:
         return results
 
     def _compute_statistics(
-        self,
-        relevance_scores: Dict[int, Dict[str, float]],
-        priorities: Dict[int, Dict]
+        self, relevance_scores: Dict[int, Dict[str, float]], priorities: Dict[int, Dict]
     ) -> Dict:
         """Compute summary statistics."""
         stats = {
-            'relevance': {
-                'average': 0.0,
-                'min': 1.0,
-                'max': 0.0
+            "relevance": {"average": 0.0, "min": 1.0, "max": 0.0},
+            "priority_distribution": {
+                level: 0 for level in ["CRITICAL", "HIGH", "MEDIUM", "LOW", "NONE"]
             },
-            'priority_distribution': {
-                level: 0 for level in ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'NONE']
-            }
         }
 
         # Relevance stats
         if relevance_scores:
-            combined_scores = [s.get('combined', 0) for s in relevance_scores.values()]
-            stats['relevance']['average'] = sum(combined_scores) / len(combined_scores)
-            stats['relevance']['min'] = min(combined_scores)
-            stats['relevance']['max'] = max(combined_scores)
+            combined_scores = [s.get("combined", 0) for s in relevance_scores.values()]
+            stats["relevance"]["average"] = sum(combined_scores) / len(combined_scores)
+            stats["relevance"]["min"] = min(combined_scores)
+            stats["relevance"]["max"] = max(combined_scores)
 
         # Priority distribution
         for priority_info in priorities.values():
-            level = priority_info.get('level', 'NONE')
-            stats['priority_distribution'][level] += 1
+            level = priority_info.get("level", "NONE")
+            stats["priority_distribution"][level] += 1
 
         return stats
 
-    def save_results(
-        self,
-        results: Dict,
-        output_path: str = 'pipeline_results.json'
-    ):
+    def save_results(self, results: Dict, output_path: str = "pipeline_results.json"):
         """Save results to JSON file.
 
         Args:
@@ -369,13 +336,13 @@ class ContentAnalysisPipeline:
             output_path: Output file path
         """
         try:
-            with open(output_path, 'w') as f:
+            with open(output_path, "w") as f:
                 json.dump(results, f, indent=2)
             self.logger.info(f"Results saved to {output_path}")
         except Exception as e:
             self.logger.error(f"Error saving results: {e}")
 
-    def store_results_db(self, results: Dict, table_name: str = 'analysis_results'):
+    def store_results_db(self, results: Dict, table_name: str = "analysis_results"):
         """Store results back to database.
 
         Args:
@@ -404,26 +371,29 @@ class ContentAnalysisPipeline:
             """)
 
             # Insert results
-            for doc_id, doc_data in results['documents'].items():
-                relevance = doc_data.get('relevance', {}).get('combined', 0.0)
-                summary = doc_data.get('summary', '')
-                priority_info = doc_data.get('priority', {})
-                priority_level = priority_info.get('level', 'NONE')
-                priority_score = priority_info.get('score', 0.0)
+            for doc_id, doc_data in results["documents"].items():
+                relevance = doc_data.get("relevance", {}).get("combined", 0.0)
+                summary = doc_data.get("summary", "")
+                priority_info = doc_data.get("priority", {})
+                priority_level = priority_info.get("level", "NONE")
+                priority_score = priority_info.get("score", 0.0)
 
-                cursor.execute(f"""
+                cursor.execute(
+                    f"""
                     INSERT OR REPLACE INTO {table_name}
                     (message_id, relevance_score, summary, priority_level, priority_score, analyzed_at, metadata)
                     VALUES (?, ?, ?, ?, ?, ?, ?)
-                """, (
-                    doc_id,
-                    relevance,
-                    summary,
-                    priority_level,
-                    priority_score,
-                    results['metadata']['timestamp'],
-                    json.dumps(priority_info.get('metadata', {}))
-                ))
+                """,
+                    (
+                        doc_id,
+                        relevance,
+                        summary,
+                        priority_level,
+                        priority_score,
+                        results["metadata"]["timestamp"],
+                        json.dumps(priority_info.get("metadata", {})),
+                    ),
+                )
 
             conn.commit()
             conn.close()

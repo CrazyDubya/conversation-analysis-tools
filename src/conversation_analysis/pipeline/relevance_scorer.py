@@ -3,10 +3,11 @@
 Provides TF-IDF based relevance scoring for research content.
 """
 
-import re
 import math
+import re
 from collections import Counter, defaultdict
 from typing import Dict, List, Set, Tuple
+
 import numpy as np
 
 
@@ -29,16 +30,99 @@ class RelevanceScorer:
     def _get_default_stopwords() -> Set[str]:
         """Return default English stopwords."""
         return {
-            'i', 'me', 'my', 'myself', 'we', 'our', 'ours', 'ourselves', 'you', 'your',
-            'yours', 'yourself', 'yourselves', 'he', 'him', 'his', 'himself', 'she', 'her',
-            'hers', 'herself', 'it', 'its', 'itself', 'they', 'them', 'their', 'theirs',
-            'themselves', 'what', 'which', 'who', 'whom', 'this', 'that', 'these', 'those',
-            'am', 'is', 'are', 'was', 'were', 'be', 'been', 'being', 'have', 'has', 'had',
-            'having', 'do', 'does', 'did', 'doing', 'a', 'an', 'the', 'and', 'but', 'if',
-            'or', 'because', 'as', 'until', 'while', 'of', 'at', 'by', 'for', 'with',
-            'about', 'against', 'between', 'into', 'through', 'during', 'before', 'after',
-            'above', 'below', 'to', 'from', 'up', 'down', 'in', 'out', 'on', 'off', 'over',
-            'under', 'again', 'further', 'then', 'once'
+            "i",
+            "me",
+            "my",
+            "myself",
+            "we",
+            "our",
+            "ours",
+            "ourselves",
+            "you",
+            "your",
+            "yours",
+            "yourself",
+            "yourselves",
+            "he",
+            "him",
+            "his",
+            "himself",
+            "she",
+            "her",
+            "hers",
+            "herself",
+            "it",
+            "its",
+            "itself",
+            "they",
+            "them",
+            "their",
+            "theirs",
+            "themselves",
+            "what",
+            "which",
+            "who",
+            "whom",
+            "this",
+            "that",
+            "these",
+            "those",
+            "am",
+            "is",
+            "are",
+            "was",
+            "were",
+            "be",
+            "been",
+            "being",
+            "have",
+            "has",
+            "had",
+            "having",
+            "do",
+            "does",
+            "did",
+            "doing",
+            "a",
+            "an",
+            "the",
+            "and",
+            "but",
+            "if",
+            "or",
+            "because",
+            "as",
+            "until",
+            "while",
+            "of",
+            "at",
+            "by",
+            "for",
+            "with",
+            "about",
+            "against",
+            "between",
+            "into",
+            "through",
+            "during",
+            "before",
+            "after",
+            "above",
+            "below",
+            "to",
+            "from",
+            "up",
+            "down",
+            "in",
+            "out",
+            "on",
+            "off",
+            "over",
+            "under",
+            "again",
+            "further",
+            "then",
+            "once",
         }
 
     def tokenize(self, text: str) -> List[str]:
@@ -54,7 +138,7 @@ class RelevanceScorer:
             return []
 
         # Extract words (3+ characters)
-        words = re.findall(r'\b[a-z]{3,}\b', text.lower())
+        words = re.findall(r"\b[a-z]{3,}\b", text.lower())
 
         # Remove stopwords
         return [w for w in words if w not in self.stopwords]
@@ -96,8 +180,7 @@ class RelevanceScorer:
 
         # Compute IDF
         self.idf_cache = {
-            term: math.log(self.corpus_size / (1 + freq))
-            for term, freq in df.items()
+            term: math.log(self.corpus_size / (1 + freq)) for term, freq in df.items()
         }
 
     def compute_tfidf(self, text: str) -> Dict[str, float]:
@@ -130,18 +213,19 @@ class RelevanceScorer:
         Keep the existing content-token denominator. Overlapping phrases count
         each content-token occurrence only once for density.
         """
-        words = re.findall(r'\b[a-z]+\b', text.lower()) if isinstance(text, str) else []
-        content = {i for i, word in enumerate(words)
-                   if len(word) >= 3 and word not in self.stopwords}
+        words = re.findall(r"\b[a-z]+\b", text.lower()) if isinstance(text, str) else []
+        content = {
+            i for i, word in enumerate(words) if len(word) >= 3 and word not in self.stopwords
+        }
         covered = set()
         matched = 0
         for keyword in self.keywords:
-            phrase = re.findall(r'\b[a-z]+\b', keyword)
+            phrase = re.findall(r"\b[a-z]+\b", keyword)
             found = False
             if not phrase:
                 continue
             for start in range(len(words) - len(phrase) + 1):
-                if words[start:start + len(phrase)] == phrase:
+                if words[start : start + len(phrase)] == phrase:
                     positions = content.intersection(range(start, start + len(phrase)))
                     if positions:
                         found = True
@@ -185,9 +269,7 @@ class RelevanceScorer:
         return sum(matched_scores) / len(self.keywords) if matched_scores else 0.0
 
     def calculate_relevance_score(
-        self,
-        text: str,
-        weights: Dict[str, float] = None
+        self, text: str, weights: Dict[str, float] = None
     ) -> Dict[str, float]:
         """Calculate comprehensive relevance score.
 
@@ -201,7 +283,7 @@ class RelevanceScorer:
         """
         # Default weights
         if weights is None:
-            weights = {'density': 0.3, 'coverage': 0.4, 'tfidf': 0.3}
+            weights = {"density": 0.3, "coverage": 0.4, "tfidf": 0.3}
 
         # Normalize weights
         total_weight = sum(weights.values())
@@ -215,22 +297,15 @@ class RelevanceScorer:
 
         # Combined score
         combined = (
-            weights.get('density', 0) * density +
-            weights.get('coverage', 0) * coverage +
-            weights.get('tfidf', 0) * tfidf
+            weights.get("density", 0) * density
+            + weights.get("coverage", 0) * coverage
+            + weights.get("tfidf", 0) * tfidf
         )
 
-        return {
-            'density': density,
-            'coverage': coverage,
-            'tfidf': tfidf,
-            'combined': combined
-        }
+        return {"density": density, "coverage": coverage, "tfidf": tfidf, "combined": combined}
 
     def score_documents(
-        self,
-        documents: List[str],
-        weights: Dict[str, float] = None
+        self, documents: List[str], weights: Dict[str, float] = None
     ) -> List[Dict[str, float]]:
         """Score multiple documents.
 
@@ -248,10 +323,7 @@ class RelevanceScorer:
         return [self.calculate_relevance_score(doc, weights) for doc in documents]
 
     def rank_documents(
-        self,
-        documents: List[Tuple[int, str]],
-        weights: Dict[str, float] = None,
-        top_k: int = None
+        self, documents: List[Tuple[int, str]], weights: Dict[str, float] = None, top_k: int = None
     ) -> List[Tuple[int, float, Dict[str, float]]]:
         """Rank documents by relevance score.
 
@@ -271,7 +343,7 @@ class RelevanceScorer:
         results = []
         for doc_id, text in documents:
             scores = self.calculate_relevance_score(text, weights)
-            results.append((doc_id, scores['combined'], scores))
+            results.append((doc_id, scores["combined"], scores))
 
         # Sort by combined score (descending)
         results.sort(key=lambda x: x[1], reverse=True)

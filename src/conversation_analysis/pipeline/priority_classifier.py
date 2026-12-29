@@ -3,13 +3,14 @@
 Assigns priority levels to documents based on multiple criteria.
 """
 
-from enum import Enum
-from typing import Dict, List, Tuple, Optional
 from dataclasses import dataclass
+from enum import Enum
+from typing import Dict, List, Optional, Tuple
 
 
 class PriorityLevel(Enum):
     """Priority levels for documents."""
+
     CRITICAL = 4
     HIGH = 3
     MEDIUM = 2
@@ -20,6 +21,7 @@ class PriorityLevel(Enum):
 @dataclass
 class PriorityScore:
     """Priority scoring result."""
+
     level: PriorityLevel
     score: float
     reasons: List[str]
@@ -42,36 +44,21 @@ class PriorityClassifier:
         """Return default configuration."""
         return {
             # Thresholds for different metrics
-            'relevance_thresholds': {
-                'critical': 0.9,
-                'high': 0.7,
-                'medium': 0.5,
-                'low': 0.3
+            "relevance_thresholds": {"critical": 0.9, "high": 0.7, "medium": 0.5, "low": 0.3},
+            "length_thresholds": {
+                "min_words": 50,  # Minimum for consideration
+                "substantial": 200,  # Substantial content
+                "comprehensive": 500,  # Comprehensive content
             },
-            'length_thresholds': {
-                'min_words': 50,      # Minimum for consideration
-                'substantial': 200,    # Substantial content
-                'comprehensive': 500   # Comprehensive content
-            },
-            'keyword_thresholds': {
-                'critical_keywords': [],  # Keywords indicating critical content
-                'high_keywords': [],       # Keywords indicating high priority
-                'urgent_patterns': []      # Regex patterns for urgency
+            "keyword_thresholds": {
+                "critical_keywords": [],  # Keywords indicating critical content
+                "high_keywords": [],  # Keywords indicating high priority
+                "urgent_patterns": [],  # Regex patterns for urgency
             },
             # Weights for combined scoring
-            'weights': {
-                'relevance': 0.4,
-                'length': 0.2,
-                'keyword_match': 0.3,
-                'recency': 0.1
-            },
+            "weights": {"relevance": 0.4, "length": 0.2, "keyword_match": 0.3, "recency": 0.1},
             # Score thresholds for priority levels
-            'priority_thresholds': {
-                'critical': 0.85,
-                'high': 0.65,
-                'medium': 0.45,
-                'low': 0.25
-            }
+            "priority_thresholds": {"critical": 0.85, "high": 0.65, "medium": 0.45, "low": 0.25},
         }
 
     def calculate_length_score(self, text: str) -> float:
@@ -89,22 +76,19 @@ class PriorityClassifier:
             return 0.0
 
         word_count = len(text.split())
-        thresholds = self.config['length_thresholds']
+        thresholds = self.config["length_thresholds"]
 
-        if word_count < thresholds['min_words']:
+        if word_count < thresholds["min_words"]:
             return 0.1
-        elif word_count < thresholds['substantial']:
+        elif word_count < thresholds["substantial"]:
             return 0.5
-        elif word_count < thresholds['comprehensive']:
+        elif word_count < thresholds["comprehensive"]:
             return 0.8
         else:
             return 1.0
 
     def calculate_keyword_score(
-        self,
-        text: str,
-        critical_keywords: List[str] = None,
-        high_keywords: List[str] = None
+        self, text: str, critical_keywords: List[str] = None, high_keywords: List[str] = None
     ) -> Tuple[float, List[str]]:
         """Calculate score based on keyword presence.
 
@@ -124,14 +108,14 @@ class PriorityClassifier:
         score = 0.0
 
         # Check critical keywords
-        critical_kw = critical_keywords or self.config['keyword_thresholds']['critical_keywords']
+        critical_kw = critical_keywords or self.config["keyword_thresholds"]["critical_keywords"]
         for kw in critical_kw:
             if kw.lower() in text_lower:
                 score = max(score, 1.0)
                 matched.append(f"critical: {kw}")
 
         # Check high-priority keywords
-        high_kw = high_keywords or self.config['keyword_thresholds']['high_keywords']
+        high_kw = high_keywords or self.config["keyword_thresholds"]["high_keywords"]
         for kw in high_kw:
             if kw.lower() in text_lower:
                 score = max(score, 0.7)
@@ -145,7 +129,7 @@ class PriorityClassifier:
         length_score: float,
         keyword_score: float,
         recency_score: float = 0.5,
-        weights: Dict[str, float] = None
+        weights: Dict[str, float] = None,
     ) -> float:
         """Calculate combined priority score.
 
@@ -159,7 +143,7 @@ class PriorityClassifier:
         Returns:
             Combined score (0-1)
         """
-        w = weights or self.config['weights']
+        w = weights or self.config["weights"]
 
         # Normalize weights
         total_weight = sum(w.values())
@@ -167,10 +151,10 @@ class PriorityClassifier:
             w = {k: v / total_weight for k, v in w.items()}
 
         combined = (
-            w.get('relevance', 0) * relevance_score +
-            w.get('length', 0) * length_score +
-            w.get('keyword_match', 0) * keyword_score +
-            w.get('recency', 0) * recency_score
+            w.get("relevance", 0) * relevance_score
+            + w.get("length", 0) * length_score
+            + w.get("keyword_match", 0) * keyword_score
+            + w.get("recency", 0) * recency_score
         )
 
         return combined
@@ -184,24 +168,21 @@ class PriorityClassifier:
         Returns:
             PriorityLevel enum
         """
-        thresholds = self.config['priority_thresholds']
+        thresholds = self.config["priority_thresholds"]
 
-        if score >= thresholds['critical']:
+        if score >= thresholds["critical"]:
             return PriorityLevel.CRITICAL
-        elif score >= thresholds['high']:
+        elif score >= thresholds["high"]:
             return PriorityLevel.HIGH
-        elif score >= thresholds['medium']:
+        elif score >= thresholds["medium"]:
             return PriorityLevel.MEDIUM
-        elif score >= thresholds['low']:
+        elif score >= thresholds["low"]:
             return PriorityLevel.LOW
         else:
             return PriorityLevel.NONE
 
     def classify(
-        self,
-        text: str,
-        relevance_score: float = None,
-        metadata: Dict = None
+        self, text: str, relevance_score: float = None, metadata: Dict = None
     ) -> PriorityScore:
         """Classify document priority.
 
@@ -225,7 +206,7 @@ class PriorityClassifier:
             relevance_score = 0.5  # Neutral if not provided
 
         # Recency score (can be enhanced with timestamps)
-        recency_score = metadata.get('recency_score', 0.5)
+        recency_score = metadata.get("recency_score", 0.5)
 
         # Build reasons list
         if length_score >= 0.8:
@@ -241,10 +222,7 @@ class PriorityClassifier:
 
         # Calculate combined score
         combined_score = self.calculate_combined_score(
-            relevance_score,
-            length_score,
-            keyword_score,
-            recency_score
+            relevance_score, length_score, keyword_score, recency_score
         )
 
         # Determine priority level
@@ -258,18 +236,16 @@ class PriorityClassifier:
             score=combined_score,
             reasons=reasons,
             metadata={
-                'relevance_score': relevance_score,
-                'length_score': length_score,
-                'keyword_score': keyword_score,
-                'recency_score': recency_score,
-                'matched_keywords': matched_keywords
-            }
+                "relevance_score": relevance_score,
+                "length_score": length_score,
+                "keyword_score": keyword_score,
+                "recency_score": recency_score,
+                "matched_keywords": matched_keywords,
+            },
         )
 
     def classify_batch(
-        self,
-        documents: List[Tuple[int, str, float]],
-        metadata_list: List[Dict] = None
+        self, documents: List[Tuple[int, str, float]], metadata_list: List[Dict] = None
     ) -> List[Tuple[int, PriorityScore]]:
         """Classify multiple documents.
 
@@ -294,7 +270,7 @@ class PriorityClassifier:
         self,
         documents: List[Tuple[int, str, float]],
         metadata_list: List[Dict] = None,
-        filter_level: PriorityLevel = None
+        filter_level: PriorityLevel = None,
     ) -> List[Tuple[int, PriorityScore]]:
         """Rank documents by priority.
 
@@ -323,9 +299,7 @@ class PriorityClassifier:
         return results
 
     def get_priority_distribution(
-        self,
-        documents: List[Tuple[int, str, float]],
-        metadata_list: List[Dict] = None
+        self, documents: List[Tuple[int, str, float]], metadata_list: List[Dict] = None
     ) -> Dict[PriorityLevel, int]:
         """Get distribution of priorities across documents.
 

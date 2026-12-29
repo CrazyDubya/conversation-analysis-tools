@@ -5,7 +5,7 @@ import os
 import sys
 import tempfile
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 from conversation_analysis.ingest import archive_parser  # noqa: E402
 from conversation_analysis.ingest import html_extract  # noqa: E402

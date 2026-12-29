@@ -22,7 +22,7 @@ def _get_client():
 
 
 # Define the directory containing JSON files
-DEFAULT_DIRECTORY = os.environ.get('CONV_ANALYSIS_INPUT_DIR', 'analyzed_conversations-2')
+DEFAULT_DIRECTORY = os.environ.get("CONV_ANALYSIS_INPUT_DIR", "analyzed_conversations-2")
 
 
 # Function to process a JSON file with Claude-haiku
@@ -73,12 +73,7 @@ def process_with_claude_haiku(json_content):
 </Statistics>
 </ConversationAnalysis>
 """,
-            messages=[
-                {
-                    "role": "user",
-                    "content": json.dumps(json_content)
-                }
-            ]
+            messages=[{"role": "user", "content": json.dumps(json_content)}],
         )
         return message.content
     except Exception as e:
@@ -89,27 +84,32 @@ def process_with_claude_haiku(json_content):
 # Process all JSON files in the directory
 def main():
     import argparse
-    ap = argparse.ArgumentParser(description='Analyze conversation JSONs with Claude Haiku, save XML to CSV.')
-    ap.add_argument('--input-dir', default=DEFAULT_DIRECTORY)
-    ap.add_argument('--output', default='conversation_analysis.csv')
+
+    ap = argparse.ArgumentParser(
+        description="Analyze conversation JSONs with Claude Haiku, save XML to CSV."
+    )
+    ap.add_argument("--input-dir", default=DEFAULT_DIRECTORY)
+    ap.add_argument("--output", default="conversation_analysis.csv")
     args = ap.parse_args()
 
     xml_results = []
     for filename in os.listdir(args.input_dir):
-        if filename.endswith('.json'):
-            with open(os.path.join(args.input_dir, filename), 'r') as file:
+        if filename.endswith(".json"):
+            with open(os.path.join(args.input_dir, filename), "r") as file:
                 json_content = json.load(file)
                 xml_content = process_with_claude_haiku(json_content)
                 if xml_content:
-                    xml_results.append({
-                        'conversation_id': json_content.get('conversation_id', 'unknown'),
-                        'xml': xml_content
-                    })
+                    xml_results.append(
+                        {
+                            "conversation_id": json_content.get("conversation_id", "unknown"),
+                            "xml": xml_content,
+                        }
+                    )
 
     # Save the results to a CSV file
     csv_file = args.output
-    with open(csv_file, 'w', newline='') as csvfile:
-        fieldnames = ['conversation_id', 'xml']
+    with open(csv_file, "w", newline="") as csvfile:
+        fieldnames = ["conversation_id", "xml"]
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         writer.writeheader()
         for result in xml_results:
@@ -118,5 +118,5 @@ def main():
     print(f"Results saved to {csv_file}")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

@@ -3,10 +3,11 @@
 Identifies similar or duplicate content in document collections.
 """
 
-import re
 import math
+import re
 from collections import Counter, defaultdict
-from typing import List, Dict, Set, Tuple
+from typing import Dict, List, Set, Tuple
+
 import numpy as np
 
 
@@ -27,16 +28,99 @@ class DuplicateDetector:
     def _get_default_stopwords() -> Set[str]:
         """Return default English stopwords."""
         return {
-            'i', 'me', 'my', 'myself', 'we', 'our', 'ours', 'ourselves', 'you', 'your',
-            'yours', 'yourself', 'yourselves', 'he', 'him', 'his', 'himself', 'she', 'her',
-            'hers', 'herself', 'it', 'its', 'itself', 'they', 'them', 'their', 'theirs',
-            'themselves', 'what', 'which', 'who', 'whom', 'this', 'that', 'these', 'those',
-            'am', 'is', 'are', 'was', 'were', 'be', 'been', 'being', 'have', 'has', 'had',
-            'having', 'do', 'does', 'did', 'doing', 'a', 'an', 'the', 'and', 'but', 'if',
-            'or', 'because', 'as', 'until', 'while', 'of', 'at', 'by', 'for', 'with',
-            'about', 'against', 'between', 'into', 'through', 'during', 'before', 'after',
-            'above', 'below', 'to', 'from', 'up', 'down', 'in', 'out', 'on', 'off', 'over',
-            'under', 'again', 'further', 'then', 'once'
+            "i",
+            "me",
+            "my",
+            "myself",
+            "we",
+            "our",
+            "ours",
+            "ourselves",
+            "you",
+            "your",
+            "yours",
+            "yourself",
+            "yourselves",
+            "he",
+            "him",
+            "his",
+            "himself",
+            "she",
+            "her",
+            "hers",
+            "herself",
+            "it",
+            "its",
+            "itself",
+            "they",
+            "them",
+            "their",
+            "theirs",
+            "themselves",
+            "what",
+            "which",
+            "who",
+            "whom",
+            "this",
+            "that",
+            "these",
+            "those",
+            "am",
+            "is",
+            "are",
+            "was",
+            "were",
+            "be",
+            "been",
+            "being",
+            "have",
+            "has",
+            "had",
+            "having",
+            "do",
+            "does",
+            "did",
+            "doing",
+            "a",
+            "an",
+            "the",
+            "and",
+            "but",
+            "if",
+            "or",
+            "because",
+            "as",
+            "until",
+            "while",
+            "of",
+            "at",
+            "by",
+            "for",
+            "with",
+            "about",
+            "against",
+            "between",
+            "into",
+            "through",
+            "during",
+            "before",
+            "after",
+            "above",
+            "below",
+            "to",
+            "from",
+            "up",
+            "down",
+            "in",
+            "out",
+            "on",
+            "off",
+            "over",
+            "under",
+            "again",
+            "further",
+            "then",
+            "once",
         }
 
     def tokenize(self, text: str) -> List[str]:
@@ -52,7 +136,7 @@ class DuplicateDetector:
             return []
 
         # Short non-stopword labels distinguish otherwise identical documents.
-        words = re.findall(r'\b[a-z]+\b', text.lower())
+        words = re.findall(r"\b[a-z]+\b", text.lower())
         return [w for w in words if w not in self.stopwords]
 
     def create_tf_vector(self, tokens: List[str]) -> Dict[str, float]:
@@ -72,11 +156,7 @@ class DuplicateDetector:
 
         return {term: count / total for term, count in counter.items()}
 
-    def cosine_similarity(
-        self,
-        vec1: Dict[str, float],
-        vec2: Dict[str, float]
-    ) -> float:
+    def cosine_similarity(self, vec1: Dict[str, float], vec2: Dict[str, float]) -> float:
         """Calculate cosine similarity between two vectors.
 
         Args:
@@ -99,8 +179,8 @@ class DuplicateDetector:
         dot_product = sum(vec1[term] * vec2[term] for term in common_terms)
 
         # Calculate magnitudes
-        magnitude1 = math.sqrt(sum(v ** 2 for v in vec1.values()))
-        magnitude2 = math.sqrt(sum(v ** 2 for v in vec2.values()))
+        magnitude1 = math.sqrt(sum(v**2 for v in vec1.values()))
+        magnitude2 = math.sqrt(sum(v**2 for v in vec2.values()))
 
         if magnitude1 == 0 or magnitude2 == 0:
             return 0.0
@@ -126,9 +206,7 @@ class DuplicateDetector:
         return self.cosine_similarity(vec1, vec2)
 
     def find_duplicates(
-        self,
-        documents: List[Tuple[int, str]],
-        threshold: float = None
+        self, documents: List[Tuple[int, str]], threshold: float = None
     ) -> List[Tuple[int, int, float]]:
         """Find duplicate or similar document pairs.
 
@@ -168,9 +246,7 @@ class DuplicateDetector:
         return duplicates
 
     def find_near_duplicates(
-        self,
-        documents: List[Tuple[int, str]],
-        target_id: int
+        self, documents: List[Tuple[int, str]], target_id: int
     ) -> List[Tuple[int, float]]:
         """Find documents similar to a target document.
 
@@ -215,9 +291,7 @@ class DuplicateDetector:
         return similarities
 
     def cluster_duplicates(
-        self,
-        documents: List[Tuple[int, str]],
-        threshold: float = None
+        self, documents: List[Tuple[int, str]], threshold: float = None
     ) -> List[Set[int]]:
         """Cluster documents into groups of duplicates.
 
@@ -265,9 +339,7 @@ class DuplicateDetector:
         return clusters
 
     def get_unique_documents(
-        self,
-        documents: List[Tuple[int, str]],
-        threshold: float = None
+        self, documents: List[Tuple[int, str]], threshold: float = None
     ) -> List[int]:
         """Get list of unique document IDs (one per cluster).
 
@@ -300,8 +372,7 @@ class DuplicateDetector:
         return sorted(unique_ids)
 
     def build_similarity_matrix(
-        self,
-        documents: List[Tuple[int, str]]
+        self, documents: List[Tuple[int, str]]
     ) -> Tuple[np.ndarray, List[int]]:
         """Build full similarity matrix for documents.
 

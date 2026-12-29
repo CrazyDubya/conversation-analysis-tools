@@ -1,6 +1,7 @@
 """Tests for ExtractiveSummarizer."""
 
 import pytest
+
 from conversation_analysis.pipeline.summarizer import ExtractiveSummarizer
 
 
@@ -37,9 +38,9 @@ class TestExtractiveSummarizer:
         text = "Machine learning is a subset of artificial intelligence."
         tokens = summarizer.tokenize(text)
 
-        assert 'machine' in tokens
-        assert 'learning' in tokens
-        assert 'is' not in tokens  # Stopword
+        assert "machine" in tokens
+        assert "learning" in tokens
+        assert "is" not in tokens  # Stopword
 
     def test_sentence_similarity(self):
         """Test sentence similarity calculation."""
@@ -61,7 +62,7 @@ class TestExtractiveSummarizer:
         sentences = [
             "Machine learning is a subset of AI.",
             "Deep learning uses neural networks.",
-            "NLP enables language understanding."
+            "NLP enables language understanding.",
         ]
         matrix = summarizer.build_similarity_matrix(sentences)
 
@@ -119,7 +120,7 @@ class TestExtractiveSummarizer:
         summarizer = ExtractiveSummarizer()
         documents = [
             "Document one has multiple sentences. It discusses machine learning. ML is interesting.",
-            "Document two covers different topics. It talks about deep learning. DL is powerful."
+            "Document two covers different topics. It talks about deep learning. DL is powerful.",
         ]
         summaries = summarizer.summarize_multiple(documents, num_sentences_per_doc=2)
 

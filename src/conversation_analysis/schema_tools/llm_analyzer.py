@@ -8,6 +8,7 @@ try:
 except ImportError:
     openai = None
 from typing import Dict
+
 from .schema_manager import SchemaComponent
 
 
@@ -39,9 +40,9 @@ class LLMAnalyzer:
             model="gpt-4",
             messages=[
                 {"role": "system", "content": "You are a SQL schema best practices advisor."},
-                {"role": "user", "content": prompt}
+                {"role": "user", "content": prompt},
             ],
-            temperature=0.2
+            temperature=0.2,
         )
         return response.choices[0].message.content
 
@@ -69,8 +70,8 @@ class LLMAnalyzer:
             model="gpt-4o-mini",
             messages=[
                 {"role": "system", "content": "You are a database schema safety validator."},
-                {"role": "user", "content": prompt}
+                {"role": "user", "content": prompt},
             ],
-            temperature=0.2
+            temperature=0.2,
         )
         return response.choices[0].message.content

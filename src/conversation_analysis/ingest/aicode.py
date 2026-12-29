@@ -24,7 +24,7 @@ examples = []
 meta_prompting = []
 
 # Define API Key
-api_key = os.getenv('ANTHROPIC_API_KEY')
+api_key = os.getenv("ANTHROPIC_API_KEY")
 if not api_key:
     print("API key is not set in environment variables. Please configure before running.")
     raise SystemExit(1)  # was a bare `return` at module level (syntax error) in the original stub

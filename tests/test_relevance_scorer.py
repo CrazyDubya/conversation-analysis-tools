@@ -1,6 +1,7 @@
 """Tests for RelevanceScorer."""
 
 import pytest
+
 from conversation_analysis.pipeline.relevance_scorer import RelevanceScorer
 
 
@@ -19,11 +20,11 @@ class TestRelevanceScorer:
         text = "Machine learning is a subset of AI that focuses on algorithms."
         tokens = scorer.tokenize(text)
 
-        assert 'machine' in tokens
-        assert 'learning' in tokens
-        assert 'algorithms' in tokens
-        assert 'is' not in tokens  # Stopword
-        assert 'a' not in tokens   # Stopword
+        assert "machine" in tokens
+        assert "learning" in tokens
+        assert "algorithms" in tokens
+        assert "is" not in tokens  # Stopword
+        assert "a" not in tokens  # Stopword
 
     def test_tokenize_empty(self, keywords):
         """Test tokenization with empty text."""
@@ -34,12 +35,12 @@ class TestRelevanceScorer:
     def test_compute_tf(self, keywords):
         """Test term frequency calculation."""
         scorer = RelevanceScorer(keywords=keywords)
-        tokens = ['machine', 'learning', 'machine', 'data']
+        tokens = ["machine", "learning", "machine", "data"]
         tf = scorer.compute_tf(tokens)
 
-        assert tf['machine'] == 1.0  # Most frequent
-        assert tf['learning'] == 0.5  # Half as frequent
-        assert tf['data'] == 0.5
+        assert tf["machine"] == 1.0  # Most frequent
+        assert tf["learning"] == 0.5  # Half as frequent
+        assert tf["data"] == 0.5
 
     def test_build_idf(self, keywords, sample_texts):
         """Test IDF computation."""
@@ -48,7 +49,7 @@ class TestRelevanceScorer:
 
         assert scorer.corpus_size == len(sample_texts)
         assert len(scorer.idf_cache) > 0
-        assert 'machine' in scorer.idf_cache
+        assert "machine" in scorer.idf_cache
 
     def test_keyword_density_score(self, keywords):
         """Test keyword density scoring."""
@@ -74,11 +75,11 @@ class TestRelevanceScorer:
         text = "Machine learning uses neural networks for deep learning tasks."
         scores = scorer.calculate_relevance_score(text)
 
-        assert 'density' in scores
-        assert 'coverage' in scores
-        assert 'tfidf' in scores
-        assert 'combined' in scores
-        assert 0.0 <= scores['combined'] <= 1.0
+        assert "density" in scores
+        assert "coverage" in scores
+        assert "tfidf" in scores
+        assert "combined" in scores
+        assert 0.0 <= scores["combined"] <= 1.0
 
     def test_score_documents(self, keywords, sample_texts):
         """Test scoring multiple documents."""
@@ -87,8 +88,8 @@ class TestRelevanceScorer:
 
         assert len(scores) == 4
         for score in scores:
-            assert 'combined' in score
-            assert 0.0 <= score['combined'] <= 1.0
+            assert "combined" in score
+            assert 0.0 <= score["combined"] <= 1.0
 
     def test_rank_documents(self, keywords, sample_documents):
         """Test document ranking."""
@@ -107,4 +108,4 @@ class TestRelevanceScorer:
         assert len(ranked) == 4
         # Verify descending order
         for i in range(len(ranked) - 1):
-            assert ranked[i][1] >= ranked[i+1][1]
+            assert ranked[i][1] >= ranked[i + 1][1]

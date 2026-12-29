@@ -4,14 +4,15 @@
 
 # main.py
 import sys
-from .schema_manager import SchemaManager
-from .llm_analyzer import LLMAnalyzer
+
 from .change_validator import SchemaChangeValidator
+from .llm_analyzer import LLMAnalyzer
 from .safeguard import SchemaSafeguard
+from .schema_manager import SchemaManager
 
 
 def load_file(filepath: str) -> str:
-    with open(filepath, 'r') as file:
+    with open(filepath, "r") as file:
         return file.read()
 
 
@@ -39,9 +40,10 @@ def main(original_schema_path: str, proposed_schema_path: str, llm_api_key: str)
     else:
         print("Some changes may be unsafe:")
         for change in validated_changes:
-            if change['confidence_score'] < validator.risk_threshold:
+            if change["confidence_score"] < validator.risk_threshold:
                 print(
-                    f"- {change['change_type']} {change['object_type']} {change.get('original_name')} -> {change.get('new_name')}")
+                    f"- {change['change_type']} {change['object_type']} {change.get('original_name')} -> {change.get('new_name')}"
+                )
                 print(f"  Analysis: {change['llm_analysis']}")
                 print(f"  Confidence Score: {change['confidence_score']}\n")
         # Here you might prompt for manual review or abort the operation

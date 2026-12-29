@@ -38,18 +38,20 @@ def _get_anthropic_client():
 
 def _require(name, value):
     if value is None:
-        raise RuntimeError(f"'{name}' is required for this function (see requirements-optional.txt)")
+        raise RuntimeError(
+            f"'{name}' is required for this function (see requirements-optional.txt)"
+        )
     return value
 
 
 def load_function_counts(file_path: str) -> Dict[str, Dict[str, int]]:
     """Load function counts from CSV file, excluding __init__."""
     function_counts = defaultdict(lambda: defaultdict(int))
-    with open(file_path, 'r', newline='') as file:
+    with open(file_path, "r", newline="") as file:
         reader = csv.reader(file)
         next(reader)  # Skip header
         for function, conversation, count in reader:
-            if function != '__init__':  # Exclude __init__
+            if function != "__init__":  # Exclude __init__
                 function_counts[conversation][function] = int(count)
     return function_counts
 
@@ -60,9 +62,9 @@ def build_function_graph(function_counts: Dict[str, Dict[str, int]]) -> nx.Graph
     for functions in function_counts.values():
         for f1 in functions:
             for f2 in functions:
-                if f1 != f2 and f1 != '__init__' and f2 != '__init__':
+                if f1 != f2 and f1 != "__init__" and f2 != "__init__":
                     if G.has_edge(f1, f2):
-                        G[f1][f2]['weight'] += 1
+                        G[f1][f2]["weight"] += 1
                     else:
                         G.add_edge(f1, f2, weight=1)
     return G
@@ -70,16 +72,23 @@ def build_function_graph(function_counts: Dict[str, Dict[str, int]]) -> nx.Graph
 
 def analyze_function_communities(G: nx.Graph) -> Dict[str, int]:
     """Detect communities in the function graph."""
-    return _require('python-louvain', community).best_partition(G)
+    return _require("python-louvain", community).best_partition(G)
 
 
-def create_enhanced_heatmap(G: nx.Graph, communities: Dict[str, int], output_file: str, top_n: int = 30,
-                            threshold: float = 0.1):
+def create_enhanced_heatmap(
+    G: nx.Graph,
+    communities: Dict[str, int],
+    output_file: str,
+    top_n: int = 30,
+    threshold: float = 0.1,
+):
     """Create an improved enhanced heatmap of function co-occurrences."""
     adj_matrix = nx.to_pandas_adjacency(G)
 
     # Select top N functions by degree, excluding __init__
-    top_functions = sorted([(n, d) for n, d in G.degree() if n != '__init__'], key=lambda x: x[1], reverse=True)[:top_n]
+    top_functions = sorted(
+        [(n, d) for n, d in G.degree() if n != "__init__"], key=lambda x: x[1], reverse=True
+    )[:top_n]
     top_function_names = [f[0] for f in top_functions]
 
     # Create a submatrix with only the top functions
@@ -98,49 +107,69 @@ def create_enhanced_heatmap(G: nx.Graph, communities: Dict[str, int], output_fil
     plt.figure(figsize=(20, 16))
 
     # Create the heatmap
-    g = sns.heatmap(sub_matrix, cmap="YlGnBu", annot=False, square=True, cbar_kws={'label': 'Log(Co-occurrences + 1)'})
+    g = sns.heatmap(
+        sub_matrix,
+        cmap="YlGnBu",
+        annot=False,
+        square=True,
+        cbar_kws={"label": "Log(Co-occurrences + 1)"},
+    )
 
     # Rotate x-axis labels for better readability
-    plt.setp(g.get_xticklabels(), rotation=45, ha='right')
+    plt.setp(g.get_xticklabels(), rotation=45, ha="right")
     plt.setp(g.get_yticklabels(), rotation=0)
 
     # Increase font size
-    plt.tick_params(axis='both', which='major', labelsize=8)
+    plt.tick_params(axis="both", which="major", labelsize=8)
 
     # Add title
-    plt.title("Enhanced Function Co-occurrence Heatmap (Top {} Functions, Excluding __init__)".format(top_n),
-              fontsize=16)
+    plt.title(
+        "Enhanced Function Co-occurrence Heatmap (Top {} Functions, Excluding __init__)".format(
+            top_n
+        ),
+        fontsize=16,
+    )
 
     # Add note about scaling and threshold
-    plt.figtext(0.5, 0.01,
-                f"Note: Values are log-scaled and thresholded at {threshold}. __init__ functions are excluded.",
-                ha="center", fontsize=10)
+    plt.figtext(
+        0.5,
+        0.01,
+        f"Note: Values are log-scaled and thresholded at {threshold}. __init__ functions are excluded.",
+        ha="center",
+        fontsize=10,
+    )
 
     plt.tight_layout()
-    plt.savefig(output_file, dpi=300, bbox_inches='tight')
+    plt.savefig(output_file, dpi=300, bbox_inches="tight")
     plt.close()
 
 
 def analyze_function_complexity(G: nx.Graph) -> pd.DataFrame:
     """Analyze function complexity based on graph metrics."""
-    complexity = pd.DataFrame({
-        'Degree': dict(G.degree()),
-        'Betweenness': nx.betweenness_centrality(G),
-        'Closeness': nx.closeness_centrality(G)
-    })
-    complexity['Complexity Score'] = complexity.mean(axis=1)
-    return complexity.sort_values('Complexity Score', ascending=False)
+    complexity = pd.DataFrame(
+        {
+            "Degree": dict(G.degree()),
+            "Betweenness": nx.betweenness_centrality(G),
+            "Closeness": nx.closeness_centrality(G),
+        }
+    )
+    complexity["Complexity Score"] = complexity.mean(axis=1)
+    return complexity.sort_values("Complexity Score", ascending=False)
 
 
 def create_interactive_graph(G: nx.Graph, communities: Dict[str, int], output_file: str):
     """Create an interactive graph visualization."""
-    net = _require('pyvis', Network)(notebook=True, height="750px", width="100%", bgcolor="#222222", font_color="white")
+    net = _require("pyvis", Network)(
+        notebook=True, height="750px", width="100%", bgcolor="#222222", font_color="white"
+    )
     net.from_nx(G)
     for node in net.nodes:
         node["group"] = communities[node["id"]]
         node["size"] = G.degree(node["id"]) * 3
-        node["title"] = f"Function: {node['id']}<br>Community: {node['group']}<br>Connections: {G.degree(node['id'])}"
-    net.show_buttons(filter_=['physics'])
+        node["title"] = (
+            f"Function: {node['id']}<br>Community: {node['group']}<br>Connections: {G.degree(node['id'])}"
+        )
+    net.show_buttons(filter_=["physics"])
     net.save_graph(output_file)
 
 
@@ -151,8 +180,8 @@ def analyze_function_usage(function_counts: Dict[str, Dict[str, int]]) -> pd.Dat
         for function in functions:
             function_usage[function] += 1
 
-    df = pd.DataFrame.from_dict(function_usage, orient='index', columns=['Count'])
-    df = df.sort_values('Count', ascending=False)
+    df = pd.DataFrame.from_dict(function_usage, orient="index", columns=["Count"])
+    df = df.sort_values("Count", ascending=False)
     return df
 
 
@@ -162,8 +191,9 @@ def print_top_functions(df: pd.DataFrame, n: int = 10):
     print(df.head(n).to_string())
 
 
-def ai_analyze_functions(G: nx.Graph, communities: Dict[str, int], usage_df: pd.DataFrame,
-                         complexity_df: pd.DataFrame) -> str:
+def ai_analyze_functions(
+    G: nx.Graph, communities: Dict[str, int], usage_df: pd.DataFrame, complexity_df: pd.DataFrame
+) -> str:
     """Use AI to analyze function relationships and provide insights."""
     context = f"""
     Graph Summary (excluding __init__ functions):
@@ -188,22 +218,22 @@ def ai_analyze_functions(G: nx.Graph, communities: Dict[str, int], usage_df: pd.
     message = _get_anthropic_client().messages.create(
         model="claude-3-5-sonnet-20240620",
         max_tokens=4000,
-        messages=[
-            {"role": "user", "content": context}
-        ]
+        messages=[{"role": "user", "content": context}],
     )
 
     return message.content[0].text
 
 
-def interactive_ai_query(G: nx.Graph, communities: Dict[str, int], usage_df: pd.DataFrame, complexity_df: pd.DataFrame):
+def interactive_ai_query(
+    G: nx.Graph, communities: Dict[str, int], usage_df: pd.DataFrame, complexity_df: pd.DataFrame
+):
     """Allow interactive querying of the AI about the function analysis."""
     print("\nYou can now ask questions about the function analysis.")
     print("Type 'exit' to quit the interactive mode.")
 
     while True:
         query = input("\nEnter your question: ")
-        if query.lower() == 'exit':
+        if query.lower() == "exit":
             break
 
         context = f"""
@@ -221,18 +251,16 @@ def interactive_ai_query(G: nx.Graph, communities: Dict[str, int], usage_df: pd.
         message = _get_anthropic_client().messages.create(
             model="claude-3-5-sonnet-20240620",
             max_tokens=4000,
-            messages=[
-                {"role": "user", "content": context}
-            ]
+            messages=[{"role": "user", "content": context}],
         )
 
         print("\nAI Response:", message.content[0].text)
 
 
 def main():
-    input_file = 'function_counts.csv'
-    heatmap_file = 'enhanced_heatmap.png'
-    interactive_graph_file = 'function_graph.html'
+    input_file = "function_counts.csv"
+    heatmap_file = "enhanced_heatmap.png"
+    interactive_graph_file = "function_graph.html"
 
     start_time = time.time()
     function_counts = load_function_counts(input_file)
