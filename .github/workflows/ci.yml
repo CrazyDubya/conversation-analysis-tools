@@ -26,7 +26,7 @@ jobs:
     
     - name: Install dependencies
       run: |
-        python -m pip install --upgrade pip
+        python -m pip install --upgrade pip wheel
         pip install -r requirements.txt
         pip install -r requirements-dev.txt
         pip install --no-deps -e .
@@ -60,7 +60,7 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r requirements-dev.txt
         # Pinned so a new formatter release can't turn CI red on its own
-        pip install black==26.3.1 flake8==7.3.0 isort==8.0.1
+        pip install black==26.10.1 flake8==7.3.0 isort==8.0.1
     
     - name: Run flake8
       run: |
