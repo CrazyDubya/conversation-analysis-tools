@@ -1,6 +1,8 @@
-# Ported from ai-conversation-analyzer/claude_db_advanced-2.py @ a616deaf (master) during the conversation-analysis
+# Ported from ai-conversation-analyzer/claude_db_advanced-2.py @ a616deaf (master) during the
+# conversation-analysis
 # consolidation (2026-09-12). See docs/PROVENANCE.md.
-# Changes vs original: newer of the claude_db pair (enhanced heatmap, __init__ exclusion); heavy imports (python-louvain, pyvis, anthropic) made lazy/guarded -> requirements-optional.txt
+# Changes vs original: newer of the claude_db pair (enhanced heatmap, __init__ exclusion); heavy
+# imports (python-louvain, pyvis, anthropic) made lazy/guarded -> requirements-optional.txt
 
 import csv
 import os
@@ -134,7 +136,7 @@ def create_enhanced_heatmap(
     plt.figtext(
         0.5,
         0.01,
-        f"Note: Values are log-scaled and thresholded at {threshold}. __init__ functions are excluded.",
+        f"Note: Values are log-scaled and thresholded at {threshold}. __init__ functions are excluded.",  # noqa: E501
         ha="center",
         fontsize=10,
     )
@@ -167,7 +169,7 @@ def create_interactive_graph(G: nx.Graph, communities: Dict[str, int], output_fi
         node["group"] = communities[node["id"]]
         node["size"] = G.degree(node["id"]) * 3
         node["title"] = (
-            f"Function: {node['id']}<br>Community: {node['group']}<br>Connections: {G.degree(node['id'])}"
+            f"Function: {node['id']}<br>Community: {node['group']}<br>Connections: {G.degree(node['id'])}"  # noqa: E501
         )
     net.show_buttons(filter_=["physics"])
     net.save_graph(output_file)
@@ -213,7 +215,7 @@ def ai_analyze_functions(
     3. Any interesting patterns or clusters of functions.
     4. Recommendations for improving code organization or architecture.
     5. How the exclusion of __init__ functions might affect our understanding of the codebase structure.
-    """
+    """  # noqa: E501
 
     message = _get_anthropic_client().messages.create(
         model="claude-3-5-sonnet-20240620",

@@ -1,4 +1,5 @@
-# Ported from ai-conversation-analyzer/anomaly.py @ a616deaf (master) during the conversation-analysis
+# Ported from ai-conversation-analyzer/anomaly.py @ a616deaf (master) during the
+# conversation-analysis
 # consolidation (2026-09-12). See docs/PROVENANCE.md.
 # Changes vs original: rewritten as functions; input path is now a CLI arg; Agg backend
 

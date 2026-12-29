@@ -11,12 +11,12 @@ import pytest
 def sample_texts():
     """Sample texts for testing."""
     return [
-        "Machine learning is a subset of artificial intelligence that focuses on training algorithms to learn from data.",
-        "Deep learning uses neural networks with multiple layers to process complex patterns in large datasets.",
+        "Machine learning is a subset of artificial intelligence that focuses on training algorithms to learn from data.",  # noqa: E501
+        "Deep learning uses neural networks with multiple layers to process complex patterns in large datasets.",  # noqa: E501
         "Natural language processing enables computers to understand and generate human language.",
         "The transformer architecture revolutionized NLP by introducing attention mechanisms.",
         "This is a short text.",
-        "Machine learning is a subset of artificial intelligence that focuses on training algorithms to learn from data.",  # Duplicate
+        "Machine learning is a subset of artificial intelligence that focuses on training algorithms to learn from data.",  # Duplicate  # noqa: E501
     ]
 
 
@@ -95,7 +95,7 @@ def temp_db():
     # Cleanup
     try:
         os.unlink(path)
-    except:
+    except OSError:
         pass
 
 

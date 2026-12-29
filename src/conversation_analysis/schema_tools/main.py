@@ -1,6 +1,8 @@
-# Ported from chatgpt-archive-clean/schema/main.py @ f9b2b636 (master) during the conversation-analysis
+# Ported from chatgpt-archive-clean/schema/main.py @ f9b2b636 (master) during the
+# conversation-analysis
 # consolidation (2026-09-12). See docs/PROVENANCE.md.
-# Changes vs original: moved to quarantined schema_tools subpackage; flat imports fixed to package-relative
+# Changes vs original: moved to quarantined schema_tools subpackage; flat imports fixed to
+# package-relative
 
 # main.py
 import sys
@@ -42,7 +44,7 @@ def main(original_schema_path: str, proposed_schema_path: str, llm_api_key: str)
         for change in validated_changes:
             if change["confidence_score"] < validator.risk_threshold:
                 print(
-                    f"- {change['change_type']} {change['object_type']} {change.get('original_name')} -> {change.get('new_name')}"
+                    f"- {change['change_type']} {change['object_type']} {change.get('original_name')} -> {change.get('new_name')}"  # noqa: E501
                 )
                 print(f"  Analysis: {change['llm_analysis']}")
                 print(f"  Confidence Score: {change['confidence_score']}\n")

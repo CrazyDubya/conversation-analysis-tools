@@ -48,7 +48,7 @@ class PipelineConfigurationCLI(unittest.TestCase):
             with sqlite3.connect(cwd / "fixture.db") as c:
                 c.executescript(
                     "CREATE TABLE conversations(id INTEGER PRIMARY KEY,platform TEXT,title TEXT);"
-                    "CREATE TABLE messages(id INTEGER PRIMARY KEY,conversation_id INTEGER,sender TEXT,content TEXT);"
+                    "CREATE TABLE messages(id INTEGER PRIMARY KEY,conversation_id INTEGER,sender TEXT,content TEXT);"  # noqa: E501
                 )
                 c.execute("INSERT INTO conversations VALUES(1,?,?)", ("claude", "Synthetic"))
                 c.execute("INSERT INTO messages VALUES(1,1,?,?)", ("assistant", TEXT))

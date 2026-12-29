@@ -1,6 +1,8 @@
-# Ported from ai-conversation-analyzer/analyzed_conversations-duo-concu.py @ a616deaf (master) during the conversation-analysis
+# Ported from ai-conversation-analyzer/analyzed_conversations-duo-concu.py @ a616deaf (master)
+# during the conversation-analysis
 # consolidation (2026-09-12). See docs/PROVENANCE.md.
-# Changes vs original: newer of the duo pair (threaded, tqdm); hardcoded path -> --input-dir/env CONV_ANALYSIS_INPUT_DIR; module-level execution wrapped in main(); outputs -> --output-dir
+# Changes vs original: newer of the duo pair (threaded, tqdm); hardcoded path -> --input-dir/env
+# CONV_ANALYSIS_INPUT_DIR; module-level execution wrapped in main(); outputs -> --output-dir
 
 import csv
 import json
@@ -111,7 +113,7 @@ def main():
             analyzed_conversations.append(analyzed_conversation)
             output_file = os.path.join(
                 output_dir,
-                f"{analyzed_conversation['title'][:10]}_{analyzed_conversation['conversation_id']}.json",
+                f"{analyzed_conversation['title'][:10]}_{analyzed_conversation['conversation_id']}.json",  # noqa: E501
             )
             with open(output_file, "w") as file:
                 json.dump(analyzed_conversation, file, indent=4)

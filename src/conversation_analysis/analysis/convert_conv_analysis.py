@@ -1,6 +1,8 @@
-# Ported from chatgpt-archive-clean/chatgptarchive-og/convert_conv_analysis.py @ f9b2b636 (master) during the conversation-analysis
+# Ported from chatgpt-archive-clean/chatgptarchive-og/convert_conv_analysis.py @ f9b2b636 (master)
+# during the conversation-analysis
 # consolidation (2026-09-12). See docs/PROVENANCE.md.
-# Changes vs original: byte-identical to ai-conversation-analyzer/convert_conv_analysis.py; kept the og copy
+# Changes vs original: byte-identical to ai-conversation-analyzer/convert_conv_analysis.py; kept
+# the og copy
 
 import re
 import xml.etree.ElementTree as ET

@@ -1,6 +1,7 @@
 # Ported from ai-conversation-analyzer/graph.py @ a616deaf (master) during the conversation-analysis
 # consolidation (2026-09-12). See docs/PROVENANCE.md.
-# Changes vs original: rewrapped as build_graph(input, output) with argparse; graphviz binary still required at render time
+# Changes vs original: rewrapped as build_graph(input, output) with argparse; graphviz binary
+# still required at render time
 
 import json
 

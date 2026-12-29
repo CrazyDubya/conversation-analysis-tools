@@ -7,10 +7,10 @@ import json
 import logging
 import sqlite3
 from datetime import datetime
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Tuple
 
 from .duplicate_detector import DuplicateDetector
-from .priority_classifier import PriorityClassifier, PriorityLevel
+from .priority_classifier import PriorityClassifier
 from .relevance_scorer import RelevanceScorer
 from .summarizer import ExtractiveSummarizer
 
@@ -383,7 +383,7 @@ class ContentAnalysisPipeline:
                     INSERT OR REPLACE INTO {table_name}
                     (message_id, relevance_score, summary, priority_level, priority_score, analyzed_at, metadata)
                     VALUES (?, ?, ?, ?, ?, ?, ?)
-                """,
+                """,  # noqa: E501
                     (
                         doc_id,
                         relevance,

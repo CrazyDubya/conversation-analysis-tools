@@ -1,6 +1,9 @@
-# Ported from chatgpt-archive-clean/chatgptarchive-og/analyzeuserandasst.py @ f9b2b636 (master) during the conversation-analysis
+# Ported from chatgpt-archive-clean/chatgptarchive-og/analyzeuserandasst.py @ f9b2b636 (master)
+# during the conversation-analysis
 # consolidation (2026-09-12). See docs/PROVENANCE.md.
-# Changes vs original: winner of twin diff: identical logic to the ai-conversation-analyzer copy except og uses relative 'conversations.json' path instead of a hardcoded /Users/puppuccino/... path
+# Changes vs original: winner of twin diff: identical logic to the ai-conversation-analyzer copy
+# except og uses relative 'conversations.json' path instead of a hardcoded /Users/puppuccino/...
+# path
 
 import json
 import re
@@ -103,16 +106,16 @@ def analyze_text(messages, title):
         for word, count in common_words:
             result_file.write(f"{word}: {count}\n")
         result_file.write(f"\nNumber of unique words: {unique_word_count}\n")
-        result_file.write(f"\nMost common 2-grams:\n")
+        result_file.write("\nMost common 2-grams:\n")
         for gram, count in common_2grams:
             result_file.write(f"{' '.join(gram)}: {count}\n")
-        result_file.write(f"\nMost common 3-grams:\n")
+        result_file.write("\nMost common 3-grams:\n")
         for gram, count in common_3grams:
             result_file.write(f"{' '.join(gram)}: {count}\n")
-        result_file.write(f"\nMost common 4-grams:\n")
+        result_file.write("\nMost common 4-grams:\n")
         for gram, count in common_4grams:
             result_file.write(f"{' '.join(gram)}: {count}\n")
-        result_file.write(f"\nMost common POS tags:\n")
+        result_file.write("\nMost common POS tags:\n")
         for tag, count in common_pos_tags:
             result_file.write(f"{tag}: {count}\n")
         result_file.write(f"\nOverall sentiment: {overall_sentiment}\n")

@@ -1,6 +1,8 @@
-# Ported from chatgpt-archive-clean/schema/llm_analyzer.py @ f9b2b636 (master) during the conversation-analysis
+# Ported from chatgpt-archive-clean/schema/llm_analyzer.py @ f9b2b636 (master) during the
+# conversation-analysis
 # consolidation (2026-09-12). See docs/PROVENANCE.md.
-# Changes vs original: moved to quarantined schema_tools subpackage; flat imports fixed to package-relative
+# Changes vs original: moved to quarantined schema_tools subpackage; flat imports fixed to
+# package-relative
 
 # llm_analyzer.py
 try:

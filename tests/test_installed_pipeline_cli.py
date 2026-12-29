@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(os.environ.get("ANALYSIS_SOURCE", Path(__file__).resolve().parents[1]))
-TEXT = "Research algorithms compare synthetic training examples. Research models evaluate reproducible training methods."
+TEXT = "Research algorithms compare synthetic training examples. Research models evaluate reproducible training methods."  # noqa: E501
 
 
 class InstalledPipelineCLI(unittest.TestCase):
@@ -72,7 +72,7 @@ class InstalledPipelineCLI(unittest.TestCase):
         with sqlite3.connect(db) as c:
             c.executescript(
                 "CREATE TABLE conversations(id INTEGER PRIMARY KEY,platform TEXT,title TEXT);"
-                "CREATE TABLE messages(id INTEGER PRIMARY KEY,conversation_id INTEGER,sender TEXT,content TEXT);"
+                "CREATE TABLE messages(id INTEGER PRIMARY KEY,conversation_id INTEGER,sender TEXT,content TEXT);"  # noqa: E501
             )
             c.execute("INSERT INTO conversations VALUES(1,?,?)", ("claude", "Synthetic fixture"))
             c.execute("INSERT INTO messages VALUES(1,1,?,?)", ("assistant", TEXT))

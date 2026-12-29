@@ -1,7 +1,5 @@
 """Tests for PriorityClassifier."""
 
-import pytest
-
 from conversation_analysis.pipeline.priority_classifier import PriorityClassifier, PriorityLevel
 
 

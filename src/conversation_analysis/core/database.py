@@ -16,7 +16,7 @@ Usage:
 import logging
 import sqlite3
 from contextlib import contextmanager
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple
 
 from conversation_analysis.core.config import Config
 
@@ -139,7 +139,7 @@ class DatabaseConnection:
         query = """
             SELECT name FROM sqlite_master 
             WHERE type='view' AND name=?
-        """
+        """  # noqa: W291
         results = self.execute_query(query, (view_name,))
         return len(results) > 0
 
@@ -218,7 +218,7 @@ class DatabaseConnection:
                 MIN(created_at) as min_date,
                 MAX(created_at) as max_date
             FROM conversations
-        """
+        """  # noqa: W291
         result = self.execute_query(query)[0]
         self._date_range_cache = (result["min_date"], result["max_date"])
         return self._date_range_cache
@@ -251,7 +251,7 @@ class DatabaseConnection:
             SELECT * FROM messages 
             WHERE conversation_id = ? 
             ORDER BY created_at
-        """
+        """  # noqa: W291
         return self.execute_query(query, (conversation_id,))
 
 

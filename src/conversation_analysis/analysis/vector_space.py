@@ -1,4 +1,5 @@
-# Ported from ai-conversation-analyzer/vector.py @ a616deaf (master) during the conversation-analysis
+# Ported from ai-conversation-analyzer/vector.py @ a616deaf (master) during the
+# conversation-analysis
 # consolidation (2026-09-12). See docs/PROVENANCE.md.
 # Changes vs original: main() now takes --input-dir (env ANALYZED_DIR); otherwise verbatim
 

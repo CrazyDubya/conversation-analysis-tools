@@ -1,6 +1,8 @@
 # Ported from ai-monitoring-core/aicode.py @ 703acc93 (master) during the conversation-analysis
 # consolidation (2026-09-12). See docs/PROVENANCE.md.
-# Changes vs original: VERIFIED: no hardcoded API key exists in this repo at any commit (single-commit history); the file already reads ANTHROPIC_API_KEY from the environment. Preserved as a non-functional stub for provenance only.
+# Changes vs original: VERIFIED: no hardcoded API key exists in this repo at any commit
+# (single-commit history); the file already reads ANTHROPIC_API_KEY from the environment.
+# Preserved as a non-functional stub for provenance only.
 
 # NOTE: non-functional stub preserved for provenance. It was already env-var based;
 # no hardcoded key was ever present in the source repo history (verified 2026-09-12).
@@ -39,9 +41,9 @@ print("Pups are standing by to help you  just shoot them an email  ")
 load_choice = input("Do you want to load a project or create a new one? (load/create): ")
 if load_choice.lower() == "load":
     file_path = input("Enter the file path of the project: ")
-    project = load_project(file_path)
+    project = load_project(file_path)  # noqa: F821
 else:
-    project = create_project()
+    project = create_project()  # noqa: F821
 
 # Create_project
 
@@ -54,7 +56,8 @@ project["name"] = user_input
 # User defines tasks within project
 
 
-# send initial message to Anthropic API - Haiku with all above to Interaction_Layer which will interface with user, other instances or data as needsd
+# send initial message to Anthropic API - Haiku with all above to Interaction_Layer which will
+# interface with user, other instances or data as needsd
 
 
 # Anthropic API returns response

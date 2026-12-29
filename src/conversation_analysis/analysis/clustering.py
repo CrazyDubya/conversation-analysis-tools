@@ -1,6 +1,8 @@
-# Ported from ai-conversation-analyzer/cluster.py @ a616deaf (master) during the conversation-analysis
+# Ported from ai-conversation-analyzer/cluster.py @ a616deaf (master) during the
+# conversation-analysis
 # consolidation (2026-09-12). See docs/PROVENANCE.md.
-# Changes vs original: rewritten as functions; hardcoded /Users/puppuccino/... path is now a CLI arg/env var; Agg backend
+# Changes vs original: rewritten as functions; hardcoded /Users/puppuccino/... path is now a CLI
+# arg/env var; Agg backend
 
 """KMeans clustering of conversation summaries (TF-IDF)."""
 

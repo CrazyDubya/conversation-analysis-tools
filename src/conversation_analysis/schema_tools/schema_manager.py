@@ -1,6 +1,8 @@
-# Ported from chatgpt-archive-clean/schema/schema_manager.py @ f9b2b636 (master) during the conversation-analysis
+# Ported from chatgpt-archive-clean/schema/schema_manager.py @ f9b2b636 (master) during the
+# conversation-analysis
 # consolidation (2026-09-12). See docs/PROVENANCE.md.
-# Changes vs original: moved to quarantined schema_tools subpackage; flat imports fixed to package-relative
+# Changes vs original: moved to quarantined schema_tools subpackage; flat imports fixed to
+# package-relative
 
 # schema_manager.py
 import re
@@ -10,7 +12,7 @@ try:
 except ImportError:
     sqlparse = None
 from dataclasses import dataclass
-from typing import Dict, List, Optional
+from typing import Dict, List
 
 
 @dataclass

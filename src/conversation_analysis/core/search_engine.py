@@ -15,7 +15,6 @@ Usage:
 import logging
 import sqlite3
 import time
-from datetime import datetime
 from typing import Any, Dict, List, Optional, Tuple
 
 import pandas as pd
@@ -109,7 +108,7 @@ class SearchEngine:
             FROM messages m
             JOIN conversations c ON m.conversation_id = c.id
             WHERE m.content LIKE ?
-        """
+        """  # noqa: W291
 
         params = [f"%{query}%"]
 
@@ -170,7 +169,7 @@ class SearchEngine:
             FROM conversations c
             LEFT JOIN messages m ON c.id = m.conversation_id
             WHERE DATE(c.created_at) BETWEEN ? AND ?
-        """
+        """  # noqa: W291
 
         params = [start_date, end_date]
 
@@ -185,7 +184,7 @@ class SearchEngine:
         if results:
             df = pd.DataFrame([dict(row) for row in results])
             logger.info(
-                f"Date range search found {len(df)} conversations between {start_date} and {end_date}"
+                f"Date range search found {len(df)} conversations between {start_date} and {end_date}"  # noqa: E501
             )
             return df
         else:
@@ -218,7 +217,7 @@ class SearchEngine:
             FROM conversations c
             JOIN messages m ON c.id = m.conversation_id
             WHERE 1=1
-        """
+        """  # noqa: W291
 
         params = []
 
@@ -284,7 +283,7 @@ class SearchEngine:
             SELECT platform, COUNT(*) as count 
             FROM conversations 
             GROUP BY platform
-        """)
+        """)  # noqa: W291
         stats["by_platform"] = {row["platform"]: row["count"] for row in results}
 
         # Date range

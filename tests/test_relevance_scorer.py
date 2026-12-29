@@ -1,7 +1,5 @@
 """Tests for RelevanceScorer."""
 
-import pytest
-
 from conversation_analysis.pipeline.relevance_scorer import RelevanceScorer
 
 

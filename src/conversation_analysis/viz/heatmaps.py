@@ -1,6 +1,8 @@
-# Ported from ai-conversation-analyzer/heater3.py @ a616deaf (master) during the conversation-analysis
+# Ported from ai-conversation-analyzer/heater3.py @ a616deaf (master) during the
+# conversation-analysis
 # consolidation (2026-09-12). See docs/PROVENANCE.md.
-# Changes vs original: newer of the heater pair (adds TextBlob sentiment); hardcoded dir -> --input-dir/env CONV_ANALYSIS_INPUT_DIR
+# Changes vs original: newer of the heater pair (adds TextBlob sentiment); hardcoded dir ->
+# --input-dir/env CONV_ANALYSIS_INPUT_DIR
 
 # heater.py
 

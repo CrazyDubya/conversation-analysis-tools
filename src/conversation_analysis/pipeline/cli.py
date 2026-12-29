@@ -101,7 +101,7 @@ def main():
     print("\nStatistics:")
     print(f"  Average relevance: {results['statistics']['relevance']['average']:.3f}")
     print(
-        f"  Relevance range: [{results['statistics']['relevance']['min']:.3f}, {results['statistics']['relevance']['max']:.3f}]"
+        f"  Relevance range: [{results['statistics']['relevance']['min']:.3f}, {results['statistics']['relevance']['max']:.3f}]"  # noqa: E501
     )
     print("\nPriority distribution:")
     for level, count in results["statistics"]["priority_distribution"].items():

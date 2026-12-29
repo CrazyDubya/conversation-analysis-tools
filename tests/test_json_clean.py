@@ -5,7 +5,6 @@ Tests JSON validation and sanitization utilities.
 """
 
 import json
-import tempfile
 from pathlib import Path
 
 import pytest

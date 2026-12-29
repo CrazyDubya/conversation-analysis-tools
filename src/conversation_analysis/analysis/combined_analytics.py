@@ -1,6 +1,8 @@
-# Ported from chatgpt-archive-clean/chatgptarchive-og/combined_analytics.py @ f9b2b636 (master) during the conversation-analysis
+# Ported from chatgpt-archive-clean/chatgptarchive-og/combined_analytics.py @ f9b2b636 (master)
+# during the conversation-analysis
 # consolidation (2026-09-12). See docs/PROVENANCE.md.
-# Changes vs original: winner of twin diff: identical logic to the ai-conversation-analyzer copy except og uses relative paths
+# Changes vs original: winner of twin diff: identical logic to the ai-conversation-analyzer copy
+# except og uses relative paths
 
 import json
 from collections import Counter

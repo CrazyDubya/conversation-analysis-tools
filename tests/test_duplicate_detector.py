@@ -1,7 +1,5 @@
 """Tests for DuplicateDetector."""
 
-import pytest
-
 from conversation_analysis.pipeline.duplicate_detector import DuplicateDetector
 
 

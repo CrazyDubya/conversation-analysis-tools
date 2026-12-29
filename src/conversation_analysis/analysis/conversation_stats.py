@@ -1,6 +1,8 @@
-# Ported from ai-conversation-analyzer/conversation_analysis.py @ a616deaf (master) during the conversation-analysis
+# Ported from ai-conversation-analyzer/conversation_analysis.py @ a616deaf (master) during the
+# conversation-analysis
 # consolidation (2026-09-12). See docs/PROVENANCE.md.
-# Changes vs original: winner of twin diff (summarizes to 3 sentences vs og 5); hardcoded path -> CONVERSATIONS_JSON env/relative default
+# Changes vs original: winner of twin diff (summarizes to 3 sentences vs og 5); hardcoded path ->
+# CONVERSATIONS_JSON env/relative default
 
 import json
 import os

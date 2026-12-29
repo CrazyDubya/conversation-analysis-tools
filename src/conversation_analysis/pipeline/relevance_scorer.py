@@ -8,8 +8,6 @@ import re
 from collections import Counter, defaultdict
 from typing import Dict, List, Set, Tuple
 
-import numpy as np
-
 
 class RelevanceScorer:
     """Score content relevance based on keywords and TF-IDF."""

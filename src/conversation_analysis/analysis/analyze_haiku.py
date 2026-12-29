@@ -1,12 +1,12 @@
-# Ported from chatgpt-archive-clean/chatgptarchive-og/analyze-haiku.py @ f9b2b636 (master) during the conversation-analysis
+# Ported from chatgpt-archive-clean/chatgptarchive-og/analyze-haiku.py @ f9b2b636 (master) during
+# the conversation-analysis
 # consolidation (2026-09-12). See docs/PROVENANCE.md.
-# Changes vs original: byte-identical to ai-conversation-analyzer/analyze-haiku.py; kept the og copy; uses ANTHROPIC_API_KEY from env
+# Changes vs original: byte-identical to ai-conversation-analyzer/analyze-haiku.py; kept the og
+# copy; uses ANTHROPIC_API_KEY from env
 
 import csv
 import json
 import os
-
-import anthropic
 
 
 def _get_client():
@@ -72,7 +72,7 @@ def process_with_claude_haiku(json_content):
 </MessageLengths>
 </Statistics>
 </ConversationAnalysis>
-""",
+""",  # noqa: W291
             messages=[{"role": "user", "content": json.dumps(json_content)}],
         )
         return message.content

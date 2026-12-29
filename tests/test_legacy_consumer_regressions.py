@@ -71,7 +71,7 @@ def test_date_search_preserves_optional_timestamp_without_migration(tmp_path, ha
     path = tmp_path / "synthetic.sqlite"
     with sqlite3.connect(path) as connection:
         connection.execute(
-            "CREATE TABLE conversations(id TEXT PRIMARY KEY, title TEXT, platform TEXT, created_at TEXT"
+            "CREATE TABLE conversations(id TEXT PRIMARY KEY, title TEXT, platform TEXT, created_at TEXT"  # noqa: E501
             + (", updated_at TEXT" if has_updated_at else "")
             + ")"
         )

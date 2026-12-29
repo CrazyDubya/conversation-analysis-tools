@@ -5,7 +5,6 @@ Provides sentence extraction based on importance scoring.
 
 import math
 import re
-from collections import defaultdict
 from typing import List, Set, Tuple
 
 import numpy as np

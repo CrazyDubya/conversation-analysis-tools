@@ -1,10 +1,12 @@
-# Ported from chatgpt-archive-clean/schema/change_validator.py @ f9b2b636 (master) during the conversation-analysis
+# Ported from chatgpt-archive-clean/schema/change_validator.py @ f9b2b636 (master) during the
+# conversation-analysis
 # consolidation (2026-09-12). See docs/PROVENANCE.md.
-# Changes vs original: moved to quarantined schema_tools subpackage; flat imports fixed to package-relative
+# Changes vs original: moved to quarantined schema_tools subpackage; flat imports fixed to
+# package-relative
 
 # change_validator.py
 import re
-from typing import Dict, List, Tuple
+from typing import Dict, List
 
 from .llm_analyzer import LLMAnalyzer
 from .schema_manager import SchemaComponent, SchemaManager

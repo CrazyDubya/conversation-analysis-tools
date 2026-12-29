@@ -8,8 +8,6 @@ and directory creation utilities.
 import os
 from pathlib import Path
 
-import pytest
-
 from conversation_analysis.core.config import Config
 
 

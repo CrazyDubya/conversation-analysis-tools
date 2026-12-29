@@ -1,8 +1,11 @@
-# Ported from ai-conversation-analyzer/analyzegpt2.py @ a616deaf (master) during the conversation-analysis
+# Ported from ai-conversation-analyzer/analyzegpt2.py @ a616deaf (master) during the
+# conversation-analysis
 # consolidation (2026-09-12). See docs/PROVENANCE.md.
-# Changes vs original: winner vs chatgptarchive-og/analyzegpt.py: adds TF-IDF keyword extraction and word-diversity metrics; hardcoded path -> CONVERSATIONS_JSON env/relative default
+# Changes vs original: winner vs chatgptarchive-og/analyzegpt.py: adds TF-IDF keyword extraction
+# and word-diversity metrics; hardcoded path -> CONVERSATIONS_JSON env/relative default
 
 import json
+import os
 import re
 from collections import Counter
 
@@ -128,7 +131,7 @@ def analyze_text(messages, title):
 
     # Keyword extraction using TF-IDF
     vectorizer = TfidfVectorizer(stop_words="english", max_features=20)
-    tfidf_matrix = vectorizer.fit_transform(text_messages)
+    vectorizer.fit_transform(text_messages)
     keywords = vectorizer.get_feature_names_out()
 
     # Save the results to a file
@@ -137,16 +140,16 @@ def analyze_text(messages, title):
         for word, count in common_words:
             result_file.write(f"{word}: {count}\n")
         result_file.write(f"\nNumber of unique words: {unique_word_count}\n")
-        result_file.write(f"\nMost common 2-grams:\n")
+        result_file.write("\nMost common 2-grams:\n")
         for gram, count in common_2grams:
             result_file.write(f"{' '.join(gram)}: {count}\n")
-        result_file.write(f"\nMost common 3-grams:\n")
+        result_file.write("\nMost common 3-grams:\n")
         for gram, count in common_3grams:
             result_file.write(f"{' '.join(gram)}: {count}\n")
-        result_file.write(f"\nMost common 4-grams:\n")
+        result_file.write("\nMost common 4-grams:\n")
         for gram, count in common_4grams:
             result_file.write(f"{' '.join(gram)}: {count}\n")
-        result_file.write(f"\nMost common POS tags:\n")
+        result_file.write("\nMost common POS tags:\n")
         for tag, count in common_pos_tags:
             result_file.write(f"{tag}: {count}\n")
         result_file.write(f"\nOverall sentiment: {overall_sentiment}\n")
@@ -154,11 +157,11 @@ def analyze_text(messages, title):
         result_file.write(f"\nTotal number of characters: {total_characters}\n")
         result_file.write(f"\nWord diversity: {word_diversity}\n")
         result_file.write(f"\nAverage sentence length: {avg_sentence_length} words\n")
-        result_file.write(f"\nSentiment distribution:\n")
+        result_file.write("\nSentiment distribution:\n")
         for sentiment, count in sentiment_distribution.items():
             result_file.write(f"{sentiment}: {count}\n")
         result_file.write(f"\nAverage unique words per message: {avg_unique_words_per_message}\n")
-        result_file.write(f"\nTop keywords (TF-IDF):\n")
+        result_file.write("\nTop keywords (TF-IDF):\n")
         for keyword in keywords:
             result_file.write(f"{keyword}\n")
 
