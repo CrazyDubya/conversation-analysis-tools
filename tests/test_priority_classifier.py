@@ -1,6 +1,5 @@
 """Tests for PriorityClassifier."""
 
-import pytest
 from conversation_analysis.pipeline.priority_classifier import PriorityClassifier, PriorityLevel
 
 
@@ -9,9 +8,9 @@ class TestPriorityClassifier:
 
     def test_initialization(self, test_config):
         """Test classifier initialization."""
-        classifier = PriorityClassifier(config=test_config['priority'])
-        assert 'relevance_thresholds' in classifier.config
-        assert 'weights' in classifier.config
+        classifier = PriorityClassifier(config=test_config["priority"])
+        assert "relevance_thresholds" in classifier.config
+        assert "weights" in classifier.config
 
     def test_calculate_length_score(self):
         """Test length-based scoring."""
@@ -33,12 +32,10 @@ class TestPriorityClassifier:
         text_without = "This is just regular text without special terms."
 
         score1, matched1 = classifier.calculate_keyword_score(
-            text_with_keywords,
-            critical_keywords=['breakthrough', 'novel']
+            text_with_keywords, critical_keywords=["breakthrough", "novel"]
         )
         score2, matched2 = classifier.calculate_keyword_score(
-            text_without,
-            critical_keywords=['breakthrough', 'novel']
+            text_without, critical_keywords=["breakthrough", "novel"]
         )
 
         assert score1 > score2
@@ -48,17 +45,14 @@ class TestPriorityClassifier:
         """Test combined priority scoring."""
         classifier = PriorityClassifier()
         score = classifier.calculate_combined_score(
-            relevance_score=0.8,
-            length_score=0.7,
-            keyword_score=0.9,
-            recency_score=0.5
+            relevance_score=0.8, length_score=0.7, keyword_score=0.9, recency_score=0.5
         )
 
         assert 0.0 <= score <= 1.0
 
     def test_score_to_priority(self, test_config):
         """Test score to priority level conversion."""
-        classifier = PriorityClassifier(config=test_config['priority'])
+        classifier = PriorityClassifier(config=test_config["priority"])
 
         assert classifier.score_to_priority(0.95) == PriorityLevel.CRITICAL
         assert classifier.score_to_priority(0.70) == PriorityLevel.HIGH
@@ -110,7 +104,7 @@ class TestPriorityClassifier:
         assert len(ranked) == 3
         # Should be sorted by score (descending)
         for i in range(len(ranked) - 1):
-            assert ranked[i][1].score >= ranked[i+1][1].score
+            assert ranked[i][1].score >= ranked[i + 1][1].score
 
     def test_rank_by_priority_filtered(self):
         """Test ranking with priority level filter."""

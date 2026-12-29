@@ -1,15 +1,18 @@
-# Ported from chatgpt-archive-clean/schema/schema_manager.py @ f9b2b636 (master) during the conversation-analysis
+# Ported from chatgpt-archive-clean/schema/schema_manager.py @ f9b2b636 (master) during the
+# conversation-analysis
 # consolidation (2026-09-12). See docs/PROVENANCE.md.
-# Changes vs original: moved to quarantined schema_tools subpackage; flat imports fixed to package-relative
+# Changes vs original: moved to quarantined schema_tools subpackage; flat imports fixed to
+# package-relative
 
 # schema_manager.py
 import re
+
 try:
     import sqlparse  # requirements-optional.txt
 except ImportError:
     sqlparse = None
-from typing import List, Dict, Optional
 from dataclasses import dataclass
+from typing import Dict, List
 
 
 @dataclass
@@ -45,7 +48,7 @@ class SchemaManager:
 
     def _is_table_definition(self, statement) -> bool:
         """Check if the statement is a CREATE TABLE statement"""
-        return statement.get_type() == 'CREATE' and 'TABLE' in statement.tokens[0].value.upper()
+        return statement.get_type() == "CREATE" and "TABLE" in statement.tokens[0].value.upper()
 
     def _parse_table(self, statement) -> SchemaComponent:
         """Parse a CREATE TABLE statement into SchemaComponent"""
@@ -57,20 +60,20 @@ class SchemaManager:
         for token in tokens:
             if token.ttype is None and token.is_group:
                 for subtoken in token.tokens:
-                    if subtoken.ttype is None and subtoken.value.upper().startswith('TABLE'):
+                    if subtoken.ttype is None and subtoken.value.upper().startswith("TABLE"):
                         table_name = subtoken.get_name()
                         break
 
         # Find REFERENCES for dependencies
-        refs = re.findall(r'REFERENCES\s+(\w+)', definition, re.IGNORECASE)
+        refs = re.findall(r"REFERENCES\s+(\w+)", definition, re.IGNORECASE)
         dependencies.extend(refs)
 
         return SchemaComponent(
             name=table_name,
-            type='table',
+            type="table",
             definition=definition,
             dependencies=dependencies,
-            metadata={}
+            metadata={},
         )
 
     def analyze_dependencies(self) -> Dict[str, List[str]]:

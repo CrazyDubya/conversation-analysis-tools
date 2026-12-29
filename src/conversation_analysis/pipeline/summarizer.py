@@ -3,10 +3,10 @@
 Provides sentence extraction based on importance scoring.
 """
 
-import re
 import math
-from collections import defaultdict
-from typing import List, Tuple, Set
+import re
+from typing import List, Set, Tuple
+
 import numpy as np
 
 
@@ -27,16 +27,99 @@ class ExtractiveSummarizer:
     def _get_default_stopwords() -> Set[str]:
         """Return default English stopwords."""
         return {
-            'i', 'me', 'my', 'myself', 'we', 'our', 'ours', 'ourselves', 'you', 'your',
-            'yours', 'yourself', 'yourselves', 'he', 'him', 'his', 'himself', 'she', 'her',
-            'hers', 'herself', 'it', 'its', 'itself', 'they', 'them', 'their', 'theirs',
-            'themselves', 'what', 'which', 'who', 'whom', 'this', 'that', 'these', 'those',
-            'am', 'is', 'are', 'was', 'were', 'be', 'been', 'being', 'have', 'has', 'had',
-            'having', 'do', 'does', 'did', 'doing', 'a', 'an', 'the', 'and', 'but', 'if',
-            'or', 'because', 'as', 'until', 'while', 'of', 'at', 'by', 'for', 'with',
-            'about', 'against', 'between', 'into', 'through', 'during', 'before', 'after',
-            'above', 'below', 'to', 'from', 'up', 'down', 'in', 'out', 'on', 'off', 'over',
-            'under', 'again', 'further', 'then', 'once'
+            "i",
+            "me",
+            "my",
+            "myself",
+            "we",
+            "our",
+            "ours",
+            "ourselves",
+            "you",
+            "your",
+            "yours",
+            "yourself",
+            "yourselves",
+            "he",
+            "him",
+            "his",
+            "himself",
+            "she",
+            "her",
+            "hers",
+            "herself",
+            "it",
+            "its",
+            "itself",
+            "they",
+            "them",
+            "their",
+            "theirs",
+            "themselves",
+            "what",
+            "which",
+            "who",
+            "whom",
+            "this",
+            "that",
+            "these",
+            "those",
+            "am",
+            "is",
+            "are",
+            "was",
+            "were",
+            "be",
+            "been",
+            "being",
+            "have",
+            "has",
+            "had",
+            "having",
+            "do",
+            "does",
+            "did",
+            "doing",
+            "a",
+            "an",
+            "the",
+            "and",
+            "but",
+            "if",
+            "or",
+            "because",
+            "as",
+            "until",
+            "while",
+            "of",
+            "at",
+            "by",
+            "for",
+            "with",
+            "about",
+            "against",
+            "between",
+            "into",
+            "through",
+            "during",
+            "before",
+            "after",
+            "above",
+            "below",
+            "to",
+            "from",
+            "up",
+            "down",
+            "in",
+            "out",
+            "on",
+            "off",
+            "over",
+            "under",
+            "again",
+            "further",
+            "then",
+            "once",
         }
 
     def split_sentences(self, text: str) -> List[str]:
@@ -52,7 +135,7 @@ class ExtractiveSummarizer:
             return []
 
         # Split on sentence boundaries
-        sentences = re.split(r'[.!?]+', text)
+        sentences = re.split(r"[.!?]+", text)
 
         # Clean and filter
         sentences = [s.strip() for s in sentences if s.strip()]
@@ -72,7 +155,7 @@ class ExtractiveSummarizer:
         if not isinstance(text, str):
             return []
 
-        words = re.findall(r'\b[a-z]{3,}\b', text.lower())
+        words = re.findall(r"\b[a-z]{3,}\b", text.lower())
         return [w for w in words if w not in self.stopwords]
 
     def sentence_similarity(self, sent1: str, sent2: str) -> float:
@@ -147,10 +230,7 @@ class ExtractiveSummarizer:
             prev_scores = scores.copy()
 
             # PageRank formula
-            scores = (
-                (1 - self.damping) / n +
-                self.damping * normalized_matrix.T @ prev_scores
-            )
+            scores = (1 - self.damping) / n + self.damping * normalized_matrix.T @ prev_scores
 
             # Check convergence
             if np.allclose(scores, prev_scores, atol=1e-6):
@@ -159,10 +239,7 @@ class ExtractiveSummarizer:
         return scores
 
     def summarize(
-        self,
-        text: str,
-        num_sentences: int = 3,
-        return_scores: bool = False
+        self, text: str, num_sentences: int = 3, return_scores: bool = False
     ) -> Tuple[List[str], List[float]] or List[str]:
         """Generate extractive summary.
 
@@ -204,9 +281,7 @@ class ExtractiveSummarizer:
         return summary_sentences
 
     def summarize_multiple(
-        self,
-        documents: List[str],
-        num_sentences_per_doc: int = 3
+        self, documents: List[str], num_sentences_per_doc: int = 3
     ) -> List[List[str]]:
         """Summarize multiple documents.
 
@@ -217,17 +292,9 @@ class ExtractiveSummarizer:
         Returns:
             List of summaries (each summary is a list of sentences)
         """
-        return [
-            self.summarize(doc, num_sentences=num_sentences_per_doc)
-            for doc in documents
-        ]
+        return [self.summarize(doc, num_sentences=num_sentences_per_doc) for doc in documents]
 
-    def summarize_to_text(
-        self,
-        text: str,
-        num_sentences: int = 3,
-        separator: str = ' '
-    ) -> str:
+    def summarize_to_text(self, text: str, num_sentences: int = 3, separator: str = " ") -> str:
         """Generate summary as single text string.
 
         Args:
@@ -241,11 +308,7 @@ class ExtractiveSummarizer:
         summary_sentences = self.summarize(text, num_sentences)
         return separator.join(summary_sentences)
 
-    def get_key_sentences(
-        self,
-        text: str,
-        threshold: float = 0.5
-    ) -> List[Tuple[str, float]]:
+    def get_key_sentences(self, text: str, threshold: float = 0.5) -> List[Tuple[str, float]]:
         """Get sentences above importance threshold.
 
         Args:
@@ -272,11 +335,7 @@ class ExtractiveSummarizer:
             scores = scores / scores.max()
 
         # Filter by threshold
-        results = [
-            (sent, score)
-            for sent, score in zip(sentences, scores)
-            if score >= threshold
-        ]
+        results = [(sent, score) for sent, score in zip(sentences, scores) if score >= threshold]
 
         # Sort by score (descending)
         results.sort(key=lambda x: x[1], reverse=True)

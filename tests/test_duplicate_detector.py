@@ -1,6 +1,5 @@
 """Tests for DuplicateDetector."""
 
-import pytest
 from conversation_analysis.pipeline.duplicate_detector import DuplicateDetector
 
 
@@ -19,24 +18,24 @@ class TestDuplicateDetector:
         text = "Machine learning is fascinating and powerful."
         tokens = detector.tokenize(text)
 
-        assert 'machine' in tokens
-        assert 'learning' in tokens
-        assert 'is' not in tokens  # Stopword
+        assert "machine" in tokens
+        assert "learning" in tokens
+        assert "is" not in tokens  # Stopword
 
     def test_create_tf_vector(self):
         """Test TF vector creation."""
         detector = DuplicateDetector()
-        tokens = ['machine', 'learning', 'machine', 'data']
+        tokens = ["machine", "learning", "machine", "data"]
         vec = detector.create_tf_vector(tokens)
 
-        assert vec['machine'] == 0.5  # 2 out of 4
-        assert vec['learning'] == 0.25  # 1 out of 4
+        assert vec["machine"] == 0.5  # 2 out of 4
+        assert vec["learning"] == 0.25  # 1 out of 4
         assert sum(vec.values()) == 1.0  # Normalized
 
     def test_cosine_similarity_identical(self):
         """Test cosine similarity for identical vectors."""
         detector = DuplicateDetector()
-        vec = {'machine': 0.5, 'learning': 0.5}
+        vec = {"machine": 0.5, "learning": 0.5}
         similarity = detector.cosine_similarity(vec, vec)
 
         assert abs(similarity - 1.0) < 0.01  # Should be 1.0
@@ -44,8 +43,8 @@ class TestDuplicateDetector:
     def test_cosine_similarity_different(self):
         """Test cosine similarity for different vectors."""
         detector = DuplicateDetector()
-        vec1 = {'machine': 0.5, 'learning': 0.5}
-        vec2 = {'dog': 0.5, 'cat': 0.5}
+        vec1 = {"machine": 0.5, "learning": 0.5}
+        vec2 = {"dog": 0.5, "cat": 0.5}
         similarity = detector.cosine_similarity(vec1, vec2)
 
         assert similarity == 0.0  # No common terms
@@ -75,8 +74,9 @@ class TestDuplicateDetector:
 
         # Documents 0 and 5 are identical
         assert len(duplicates) > 0
-        assert any(pair[0] == 0 and pair[1] == 5 for pair in duplicates) or \
-               any(pair[0] == 5 and pair[1] == 0 for pair in duplicates)
+        assert any(pair[0] == 0 and pair[1] == 5 for pair in duplicates) or any(
+            pair[0] == 5 and pair[1] == 0 for pair in duplicates
+        )
 
     def test_find_near_duplicates(self, sample_documents):
         """Test finding near duplicates of a target."""
@@ -96,7 +96,7 @@ class TestDuplicateDetector:
             (1, "This is document A."),  # Duplicate of 0
             (2, "This is document B."),
             (3, "This is document B."),  # Duplicate of 2
-            (4, "This is unique document C.")
+            (4, "This is unique document C."),
         ]
         clusters = detector.cluster_duplicates(documents)
 
@@ -127,7 +127,7 @@ class TestDuplicateDetector:
         documents = [
             (0, "Machine learning is important."),
             (1, "Deep learning is powerful."),
-            (2, "Natural language processing is useful.")
+            (2, "Natural language processing is useful."),
         ]
         matrix, doc_ids = detector.build_similarity_matrix(documents)
 
