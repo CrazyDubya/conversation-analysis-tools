@@ -9,7 +9,8 @@ on:
 jobs:
   test:
     name: Test Python ${{ matrix.python-version }}
-    runs-on: ubuntu-latest
+    # ubuntu-latest is now 26.04, which has no Python 3.8/3.9 builds
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         python-version: ['3.8', '3.9', '3.10', '3.11']
@@ -28,6 +29,7 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r requirements.txt
         pip install -r requirements-dev.txt
+        pip install --no-deps -e .
     
     - name: Run tests
       run: |
@@ -57,6 +59,8 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         pip install -r requirements-dev.txt
+        # Pinned so a new formatter release can't turn CI red on its own
+        pip install black==26.3.1 flake8==7.3.0 isort==8.0.1
     
     - name: Run flake8
       run: |
